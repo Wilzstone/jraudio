@@ -134,7 +134,7 @@ CREATE TABLE `paket` (
 
 INSERT INTO `paket` (`id_paket`, `nama_paket`, `deskripsi`, `range_harga`, `gambar`, `status`) VALUES
 (1, 'Paket 2500', 'Untuk seminar, acara indoor, makrab, dan live music.', 'Rp 600.000 - Rp 800.000', 'paket-basic.svg', 'Aktif'),
-(2, 'Paket 5000', 'Untuk wedding, 17-an, dangdutan, jathilan, wayang, misa gereja, takbiran, open ceremony, wisuda/kelulusan.', 'Rp 900.000 - Rp 1.200.000', 'paket-premium.svg', 'Aktif');
+(2, 'Paket 5000', 'Untuk wedding, 17-an, dangdutan, jathilan, wayang, misa gereja, takbiran, open ceremony, wisuda/kelulusan.', 'Rp 1.200.000 - Rp 1.500.000', 'paket-premium.svg', 'Aktif');
 
 -- --------------------------------------------------------
 
