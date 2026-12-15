@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS `notifikasi_pengingat_pembayaran` (
+  `id_notifikasi` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `id_transaksi` int NOT NULL,
+  `tanggal_acara` date NOT NULL,
+  `tanggal_pengingat` date NOT NULL,
+  `nama_pelanggan` varchar(120) NOT NULL,
+  `nomor_pelanggan` varchar(40) DEFAULT NULL,
+  `total_sewa` int NOT NULL DEFAULT 0,
+  `total_dibayar` int NOT NULL DEFAULT 0,
+  `sisa_sewa` int NOT NULL DEFAULT 0,
+  `pesan_owner` text NOT NULL,
+  `pesan_pelanggan` text NOT NULL,
+  `status_reminder` enum('Baru','Dilihat','Selesai') NOT NULL DEFAULT 'Baru',
+  `status_wa` enum('Belum Dikirim','Ditandai Terkirim') NOT NULL DEFAULT 'Belum Dikirim',
+  `owner_dilihat_oleh` int DEFAULT NULL,
+  `owner_dilihat_at` timestamp NULL DEFAULT NULL,
+  `wa_dikirim_oleh` int DEFAULT NULL,
+  `wa_dikirim_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id_notifikasi`),
+  UNIQUE KEY `notifikasi_pengingat_pembayaran_id_transaksi_unique` (`id_transaksi`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

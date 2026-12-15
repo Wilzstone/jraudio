@@ -2,7 +2,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h3>Data Pembayaran</h3>
-    <div class="d-flex gap-2 flex-wrap"><a href="{{ route('pembayaran.pengingat.index') }}" class="btn btn-outline-warning">Pengingat DP</a><a href="/admin/pembayaran/tambah" class="btn btn-primary">Tambah Pembayaran</a></div>
+    <div class="d-flex gap-2 flex-wrap"><a href="{{ route('pembayaran.pengingat.index') }}" class="btn btn-outline-warning">Pengingat DP</a><a href="{{ route('pembayaran.pengingat.h2.index') }}" class="btn btn-outline-danger">Pengingat H-2</a><a href="/admin/pembayaran/tambah" class="btn btn-primary">Tambah Pembayaran</a></div>
 </div>
 
 <div class="card jr-form-card">
