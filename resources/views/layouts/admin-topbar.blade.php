@@ -22,7 +22,8 @@
     </div>
     <div class="ja-topbar-right">
         @if($topRole === 'Owner')
-          <a class="ja-top-report" href="{{ url('/admin/laporan') }}" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:13px;color:#ab2029;margin-right:12px">Laporan</a>
+          <a class="ja-top-report" href="{{ route('pembayaran.pengingat.h2.index') }}">Reminder H-2 @if(!empty($ownerH2ReminderCount))<span class="ja-top-report-badge">{{ $ownerH2ReminderCount }}</span>@endif</a>
+          <a class="ja-top-report" href="{{ url('/admin/laporan') }}">Laporan</a>
         @endif
         <details class="ja-user-menu" id="jaUserMenu">
             <summary class="ja-user-trigger" aria-label="Menu akun {{ $topName }}">
