@@ -1,6 +1,6 @@
 @include('layouts.header')
 <section class="container py-3"><h3>Pengingat DP / Belum Lunas</h3>
-<p class="text-muted">Daftar transaksi aktif dengan sisa biaya sewa. Total terbayar hanya menghitung pembayaran terkonfirmasi. Pengiriman pesan dilakukan manual melalui WhatsApp.</p>
+<p class="text-muted">Daftar transaksi aktif dengan sisa biaya sewa. Total terbayar hanya menghitung pembayaran terkonfirmasi. Pengiriman pesan dilakukan manual melalui WhatsApp.</p>@if(isset($h2) && $h2->count())<div class="alert alert-warning"><strong>Reminder H-2 aktif:</strong> {{ $h2->count() }} transaksi perlu ditindaklanjuti. <a href="{{ route('pembayaran.pengingat.h2.index') }}">Lihat detail reminder H-2</a>.</div>@endif
 <div class="card jr-form-card"><div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Transaksi</th><th>Pelanggan</th><th>Tanggal Acara</th><th>Terbayar</th><th>Sisa Sewa</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
 @forelse($rows as $row)
 @php $sisa=max(0,(int)$row->total_harga-(int)$row->total_dibayar);$dekat=\Carbon\Carbon::parse($row->tanggal_sewa)->diffInDays(\Carbon\Carbon::today('Asia/Jakarta'),false)>=-3; @endphp
