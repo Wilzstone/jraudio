@@ -1,0 +1,43 @@
+/* JR AUDIO STAGE PREVIEW - separate from Horeg and transaction styles */
+.jr-stage-preview{margin:28px 0 20px;padding:clamp(13px,3vw,22px);border:1px solid #d8e5ec;border-radius:20px;background:linear-gradient(155deg,#f5fafd,#fff 60%);box-shadow:0 8px 28px #1425380a;color:#1d3043;font-family:inherit}
+.jr-stage-preview__heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:14px}
+.jr-stage-preview__eyebrow{font-size:.69rem;letter-spacing:.13em;color:#a03e36;font-weight:800}
+.jr-stage-preview__heading h3{font-size:clamp(1.13rem,2.6vw,1.48rem);line-height:1.26;margin:5px 0 6px;color:#152c42}
+.jr-stage-preview__heading p{font-size:.93rem;color:#57697d;line-height:1.55;margin:0;max-width:55ch}
+.jr-stage-preview__pill{flex-shrink:0;display:inline-flex;padding:6px 9px;border-radius:100px;background:#dff5e9;color:#146747;font-size:.67rem;font-weight:800;letter-spacing:.06em}
+.jr-stage-preview__canvas{position:relative;min-height:280px;height:clamp(280px,52vw,430px);width:100%;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 0%,#253d53,#101b29 75%);border:1px solid #283f55;touch-action:pan-y}
+.jr-stage-preview__canvas canvas{outline:none;display:block}
+.jr-stage-preview__canvas-caption{position:absolute;z-index:2;top:11px;left:12px;padding:6px 11px;border:1px solid #ffffff26;border-radius:999px;background:#0b1b2dbc;color:#e5f1fa;font-weight:700;font-size:.69rem;pointer-events:none;letter-spacing:.06em}
+.jr-stage-preview__fallback{position:absolute;inset:22px;z-index:6;margin:auto;padding:22px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#172d41ed;line-height:1.65;border-radius:12px}
+.jr-stage-preview__fallback[hidden]{display:none!important}
+.jr-stage-preview__bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.jr-stage-preview__bar button{appearance:none;background:#fff;border:1px solid #c9d5e1;border-radius:11px;padding:10px 13px;font:700 .84rem/1.2 inherit;cursor:pointer;color:#254259;transition:background .16s,border-color .16s,transform .16s}
+.jr-stage-preview__bar button:hover{background:#e9f4fa;border-color:#91bacf;transform:translateY(-1px)}
+.jr-stage-preview__bar button:focus-visible{outline:3px solid #55a2e1;outline-offset:2px}
+.jr-stage-preview__bar button[aria-disabled="true"]{opacity:.65;cursor:progress}
+.jr-stage-preview__status{color:#587386;font-size:.81rem;line-height:1.45;margin:10px 0 4px}
+.jr-stage-preview__selection{font-size:.81rem;color:#315b73;margin:4px 0 12px;font-weight:650;min-height:20px}
+.jr-stage-preview__legend{display:flex;flex-wrap:wrap;gap:9px 15px;border-top:1px solid #dde7f0;padding-top:14px;margin-top:10px}
+.jr-stage-preview__legend span{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;line-height:1.4;color:#3e5767;font-weight:600}
+.jr-stage-preview__dot{display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid #0002;flex-shrink:0}
+.jr-stage-preview__dot--blue{background:#2563eb}.jr-stage-preview__dot--green{background:#16a34a}.jr-stage-preview__dot--yellow{background:#eab308}.jr-stage-preview__dot--grey{background:#98a3b6}
+.jr-stage-preview__disclaimer{margin:13px 0 0;color:#67798b;font-size:.75rem;line-height:1.65}
+@media(max-width:580px){.jr-stage-preview{padding:11px;margin:22px -8px}.jr-stage-preview__heading{display:block}.jr-stage-preview__pill{display:inline-flex;margin-top:10px}.jr-stage-preview__bar button{flex:1 1 115px;padding:10px 8px;font-size:.75rem}.jr-stage-preview__canvas{height:315px}.jr-stage-preview__legend{gap:8px 12px}}
+@media(prefers-reduced-motion:reduce){.jr-stage-preview__bar button{transition:none}.jr-stage-preview__bar button:hover{transform:none}}
+.jr-stage-preview__fallback--plot{display:flex;flex-direction:column;gap:9px;justify-content:center;align-items:center}
+.jr-stage-preview__fallback--plot svg{display:block;max-width:100%;width:min(100%,560px);height:auto;max-height:85%;flex:0 1 auto}
+.jr-stage-preview__bar[hidden]{display:none!important}
+
+/* PATCH V2: default-rendered plot prevents empty dark panel when module import fails */
+.jr-stage-preview__fallback--plot{inset:0;z-index:1;background:transparent;border-radius:0;padding:18px 12px 16px;flex-direction:column;gap:7px;overflow:hidden}
+.jr-stage-preview__fallback--plot .jr-stage-preview__plot-svg{width:min(100%,880px);max-height:calc(100% - 24px);height:auto;min-height:0;display:block;object-fit:contain;filter:drop-shadow(0 4px 15px #0004)}
+.jr-stage-preview__fallback-note{color:#d2e3ee;font-size:.75rem;letter-spacing:.01em;margin:0;min-height:18px;font-weight:600}
+.jr-stage-preview__canvas-caption{z-index:4}
+.jr-stage-preview__canvas canvas{position:absolute;inset:0;z-index:2}
+.jr-stage-preview__fallback[hidden]{display:none!important}
+@media(max-width:580px){.jr-stage-preview__fallback--plot{padding:8px 4px}.jr-stage-preview__fallback-note{font-size:.65rem}}
+
+.jr-stage-preview__canvas.stage-preview-error canvas{display:none!important}
+
+/* Keep intentionally hidden preview panels out of layout if a future flow uses them. */
+.jr-stage-preview[hidden]{display:none!important}

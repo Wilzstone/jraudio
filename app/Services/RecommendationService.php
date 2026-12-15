@@ -98,7 +98,8 @@ class RecommendationService
         $listrik = (string) ($input['kondisi_listrik'] ?? 'belum_tahu');
         $ruangan = (string) ($input['kondisi_ruangan'] ?? 'belum_tahu');
         $preferensi = 'otomatis'; // Pelanggan tidak lagi diminta memilih jenis speaker.
-        $live = $jenis === 'live_music' || $kegiatan === 'musik_live';
+        $live = in_array($jenis, ['live_music', 'konser', 'makrab'], true) || $kegiatan === 'musik_live';
+        $pakaiAlatMusik = (string) ($input['pakai_alat_musik'] ?? 'belum_tahu');
         $perluGenset = (bool) ($input['butuh_genset'] ?? false) || $listrik === 'tidak_cukup';
         $micKabel = max(0, (int) ($input['jumlah_mic_kabel'] ?? 0));
         $micWireless = max(0, (int) ($input['jumlah_mic_wireless'] ?? 0));
@@ -151,6 +152,17 @@ class RecommendationService
             if (!$katalog->contains(fn ($b) => stripos((string) $b->nama_barang, 'di box') !== false || stripos((string) $b->nama_barang, 'di-box') !== false)) {
                 $kebutuhanCrew[] = 'Ketersediaan DI Box akan dikonfirmasi oleh tim JR Audio.';
             }
+        }
+        if ($pakaiAlatMusik === 'ya') {
+            $kebutuhanCrew[] = 'Pelanggan menyatakan akan memakai alat musik. Contoh visual Stage Preview: set drum, gitar + ampli gitar, keyboard + ampli keyboard, dan bass + ampli bass. Ketersediaan serta kebutuhan teknis setiap alat tetap harus dikonfirmasi crew.';
+            $aturan[] = 'R12: memakai alat musik => rekomendasi Paket 5000 dan tampilkan contoh instrumen di Stage Preview';
+        } elseif ($pakaiAlatMusik === 'belum_tahu') {
+            $kebutuhanCrew[] = 'Penggunaan alat musik belum dipastikan. Konfirmasi kembali dengan pelanggan sebelum konfigurasi panggung ditetapkan.';
+            $aturan[] = 'R12: penggunaan alat musik belum diketahui => konfirmasi crew';
+        }
+        if ($micKabel > 3) {
+            $kebutuhanCrew[] = 'Jumlah mikrofon kabel lebih dari 3 unit. Pengajuan masuk kategori Custom dan perlu penawaran serta konfigurasi khusus dari crew.';
+            $aturan[] = 'R13: mikrofon kabel > 3 => Custom';
         }
         if ($micKabel > 0) {
             $kebutuhanCrew[] = 'Permintaan ' . $micKabel . ' mikrofon kabel akan dikonfirmasi jenis, ketersediaan, dan biayanya.';

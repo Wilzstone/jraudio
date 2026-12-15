@@ -17,6 +17,23 @@
       </div>
       <h3 style="font-size:1.15rem">Rincian perlengkapan</h3>
       <ul style="line-height:1.75;padding-left:20px">@foreach($detail as $row)<li>{{ $row->nama_barang }} — {{ $row->qty }} unit</li>@endforeach</ul>
+      @if(in_array($pengajuan->rekomendasi_paket, ['paket2500', 'paket5000'], true))
+        <div class="jr-stage-after-save-note" style="margin:20px 0 10px">
+          <span class="eyebrow">PENGAJUAN BERHASIL DISIMPAN</span>
+          <p style="margin:6px 0 12px;color:#555">Berikut simulasi panggung sesuai jenis acara dan lokasi yang kamu isi. Setelah melihat penataan sound system, kamu bisa melanjutkan konsultasi melalui WhatsApp.</p>
+        </div>
+        @php
+          $stageInput = json_decode((string) $pengajuan->kebutuhan_json, true) ?: [];
+          $stagePaket = (string) $pengajuan->rekomendasi_paket;
+          $stageGenset = (int) $pengajuan->biaya_genset > 0;
+          $stageHidden = false;
+        @endphp
+        @include('pengajuan.partials.stage-preview')
+      @else
+        <div style="background:#fffaf0;border:1px solid #ead9b8;padding:13px;border-radius:10px;margin:18px 0">
+          <strong>Paket Custom:</strong> pratinjau 3D belum ditampilkan karena susunan perlengkapan akan ditentukan bersama crew JR Audio.
+        </div>
+      @endif
       @if($pengajuan->catatan_admin)
         <div style="background:#fff6ed;padding:13px;border-radius:10px;margin:16px 0"><strong>Catatan crew:</strong> {{ $pengajuan->catatan_admin }}</div>
       @endif

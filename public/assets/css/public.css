@@ -41,14 +41,54 @@ body{font-size:16px;line-height:1.65}
 @media(max-width:900px){.section,.portfolio-band{padding-top:56px;padding-bottom:56px}.page-hero{padding-top:60px;padding-bottom:60px}}
 @media(max-width:600px){body{font-size:15.5px}.section,.portfolio-band{padding-top:47px;padding-bottom:47px}.page-hero{padding-top:50px;padding-bottom:50px}.hero-copy>p,.page-hero p,.section-heading p{font-size:15px}.equipment-body h3{font-size:14px;min-height:0}.product-category,.stock-indicator{font-size:11px}.button{font-size:13.5px}}
 
-/* JR Audio v11 — menu game & pengenal merk; icon non-globe */
-.main-navigation>a.nav-game{color:#9a2e15}
-.main-navigation>a.nav-game:hover,.main-navigation>a.nav-game.is-active{color:var(--red)}
-.horeg-promo-section{background:#17191f;color:#f4f4f4;padding:56px 0}
-.horeg-promo{display:flex;align-items:center;gap:32px}
-.horeg-promo-mark{background:linear-gradient(145deg,#ec2b30,#a51822);border-radius:20px;color:#fff;font-size:48px;font-weight:900;width:140px;min-height:140px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 18px 48px rgba(0,0,0,.16)}
-.horeg-promo-mark span{font-size:32px;margin-left:4px}
-.horeg-promo-copy{max-width:710px}
-.horeg-promo-copy h2{font-size:clamp(25px,3vw,39px);color:#fff;line-height:1.2;margin:8px 0 12px}
-.horeg-promo-copy p{color:#d2d2d7;margin:0 0 20px;line-height:1.75}
-@media(max-width:600px){.horeg-promo{flex-direction:column;align-items:flex-start;gap:17px}.horeg-promo-mark{min-height:76px;width:90px;font-size:28px;border-radius:13px}.horeg-promo-mark span{font-size:24px}.horeg-promo-copy p{font-size:14px}}
+
+/* JR PUBLIC MOTION ENHANCEMENTS
+   Progressive enhancement: elements remain visible unless JS initializes the observer. */
+html.jr-motion-enabled [data-motion-reveal] {
+  opacity: 0;
+  translate: 0 22px;
+  transition:
+    opacity .68s cubic-bezier(.2,.7,.2,1),
+    translate .68s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--jr-motion-delay, 0ms);
+}
+html.jr-motion-enabled [data-motion-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Small ambient movement in the hero, kept subtle so it does not compete with the copy. */
+.hero-floating-card {
+  animation: jr-card-float 6.5s ease-in-out infinite;
+}
+.float-bars i {
+  transform-origin: center bottom;
+  animation: jr-audio-meter 1.05s ease-in-out infinite alternate;
+}
+.float-bars i:nth-child(2) { animation-delay: .12s; }
+.float-bars i:nth-child(3) { animation-delay: .24s; }
+.float-bars i:nth-child(4) { animation-delay: .08s; }
+.float-bars i:nth-child(5) { animation-delay: .31s; }
+.float-bars i:nth-child(6) { animation-delay: .18s; }
+.float-bars i:nth-child(7) { animation-delay: .38s; }
+
+@keyframes jr-card-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes jr-audio-meter {
+  from { transform: scaleY(.58); opacity: .72; }
+  to { transform: scaleY(1.04); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.jr-motion-enabled [data-motion-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .hero-floating-card,
+  .float-bars i {
+    animation: none !important;
+  }
+}

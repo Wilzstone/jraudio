@@ -28,7 +28,7 @@
         <div class="smart-grid">
           <label>Jenis acara
             <select name="jenis_acara" required>
-              @foreach(['pernikahan'=>'Pernikahan','acara_kampus'=>'Acara kampus / Makrab','live_music'=>'Live music','seminar'=>'Seminar / Meeting','konser'=>'Konser / Pertunjukan','sekolah'=>'Acara sekolah','lainnya'=>'Lainnya'] as $value => $label)
+              @foreach(['pernikahan'=>'Pernikahan','acara_kampus'=>'Acara kampus','makrab'=>'Makrab','live_music'=>'Live music','seminar'=>'Seminar / Meeting','konser'=>'Konser / Pertunjukan','sekolah'=>'Acara sekolah','lainnya'=>'Lainnya'] as $value => $label)
                 <option value="{{ $value }}" @selected(old('jenis_acara','acara_kampus') === $value)>{{ $label }}</option>
               @endforeach
             </select>
@@ -75,7 +75,17 @@
           </label>
         </div>
         <h3 class="smart-fieldset-title">3. Perlengkapan dan anggaran</h3>
-        <p class="smart-section-intro">Jika belum tahu jumlah alat yang dibutuhkan, biarkan angka 0. Tim kami akan membantu menyesuaikannya.</p>
+        <div class="smart-grid">
+          <label>Apakah acara akan memakai alat musik?
+            <select name="pakai_alat_musik" required>
+              <option value="belum_tahu" @selected(old('pakai_alat_musik', 'belum_tahu') === 'belum_tahu')>Belum tahu</option>
+              <option value="ya" @selected(old('pakai_alat_musik') === 'ya')>Ya, menggunakan alat musik</option>
+              <option value="tidak" @selected(old('pakai_alat_musik') === 'tidak')>Tidak menggunakan alat musik</option>
+            </select>
+            <small class="smart-help">Jika memilih Ya, simulasi panggung akan menampilkan contoh set drum, gitar + ampli, keyboard + ampli, dan bass + ampli.</small>
+          </label>
+        </div>
+        <p class="smart-section-intro">Jika belum tahu jumlah alat yang dibutuhkan, biarkan angka 0. Tim kami akan membantu menyesuaikannya. Mikrofon kabel lebih dari 3 unit akan diarahkan ke kategori Custom.</p>
         <div class="smart-grid">
           <label>Jumlah mikrofon wireless yang dibutuhkan
             <input name="jumlah_mic_wireless" type="number" min="0" max="100" value="{{ old('jumlah_mic_wireless',0) }}">
