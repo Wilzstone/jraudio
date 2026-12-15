@@ -1,13 +1,10 @@
 <?php
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\NotifikasiPembayaranController;
-use App\Http\Controllers\MitraController;
-use App\Http\Controllers\{AuthController, PublicController, BarangController, KaryawanController, PelangganController, DashboardController, TransaksiController, PembayaranController, PengembalianController, LaporanController, RekomendasiController, PengajuanPublikController, PengajuanAdminController};
+use App\Http\Controllers\{AuthController, PublicController, BarangController, KaryawanController, PelangganController, DashboardController, TransaksiController, PembayaranController, PengembalianController, LaporanController, RekomendasiController, PengajuanPublikController, PengajuanAdminController, MitraController};
 
 Route::get('/', [PublicController::class, 'index']);
 Route::get('/home', [PublicController::class, 'index']);
-// Game publik independen dari database JR Audio; hanya menggunakan asset Three.js.
-Route::view('/game/horeg', 'games.horeg.garage')->name('game.horeg');
 foreach (['tentang','barang','lokasi','kontak','paket','galeri','partner'] as $halaman) {
     Route::get('/'.$halaman, [PublicController::class, $halaman]);
 }
@@ -35,7 +32,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/transaksi/simpan', [TransaksiController::class, 'store']);
     Route::get('/admin/transaksi/detail', [TransaksiController::class, 'show']);
     Route::post('/admin/transaksi/status', [TransaksiController::class, 'status']);
-    Route::post('/admin/transaksi/mitra-kembali', [TransaksiController::class, 'mitraKembali'])->name('transaksi.mitra.kembali');
+
+    // Pengembalian barang vendor dapat dicatat oleh staf yang menangani transaksi.
+    Route::post('/admin/transaksi/mitra/kembali', [TransaksiController::class, 'mitraKembali'])->name('transaksi.mitra.kembali');
     Route::get('/admin/pembayaran/tambah', [PembayaranController::class, 'create']);
     Route::post('/admin/pembayaran/simpan', [PembayaranController::class, 'store']);
     Route::get('/admin/pengembalian', [PengembalianController::class, 'index']);
@@ -43,11 +42,6 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:Owner')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index']);
-        Route::get('/admin/mitra', [MitraController::class, 'index'])->name('mitra.index');
-        Route::post('/admin/mitra/simpan', [MitraController::class, 'simpanMitra'])->name('mitra.simpan');
-        Route::post('/admin/mitra/{id}/update', [MitraController::class, 'updateMitra'])->whereNumber('id')->name('mitra.update');
-        Route::post('/admin/mitra/barang/simpan', [MitraController::class, 'simpanBarang'])->name('mitra.barang.simpan');
-        Route::post('/admin/mitra/barang/{id}/update', [MitraController::class, 'updateBarang'])->whereNumber('id')->name('mitra.barang.update');
         Route::get('/admin/barang/tambah', [BarangController::class, 'create']);
         Route::post('/admin/barang/simpan', [BarangController::class, 'store']);
         Route::get('/admin/barang/edit', [BarangController::class, 'edit']);
@@ -59,6 +53,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/admin/karyawan/edit', [KaryawanController::class, 'edit']);
         Route::post('/admin/karyawan/update', [KaryawanController::class, 'update']);
         Route::post('/admin/karyawan/hapus', [KaryawanController::class, 'delete']);
+
+        // Manajemen mitra/vendor dan katalog perlengkapannya khusus Owner.
+        Route::get('/admin/mitra', [MitraController::class, 'index'])->name('mitra.index');
+        Route::post('/admin/mitra/simpan', [MitraController::class, 'simpanMitra'])->name('mitra.simpan');
+        Route::post('/admin/mitra/{id}/update', [MitraController::class, 'updateMitra'])->whereNumber('id')->name('mitra.update');
+        Route::post('/admin/mitra/barang/simpan', [MitraController::class, 'simpanBarang'])->name('mitra.barang.simpan');
+        Route::post('/admin/mitra/barang/{id}/update', [MitraController::class, 'updateBarang'])->whereNumber('id')->name('mitra.barang.update');
         Route::get('/admin/pelanggan', [PelangganController::class, 'index']);
         Route::get('/admin/pelanggan/tambah', [PelangganController::class, 'create']);
         Route::post('/admin/pelanggan/simpan', [PelangganController::class, 'store']);
@@ -70,9 +71,15 @@ Route::middleware('auth')->group(function () {
         Route::post('/admin/pembayaran/notifikasi/{id}/tandai', [NotifikasiPembayaranController::class,'tandai'])->whereNumber('id')->name('pembayaran.notifikasi.tandai');
         Route::get('/admin/pembayaran/pengingat', [NotifikasiPembayaranController::class,'pengingatIndex'])->name('pembayaran.pengingat.index');
         Route::get('/admin/pembayaran/pengingat/{id}', [NotifikasiPembayaranController::class,'pengingatShow'])->whereNumber('id')->name('pembayaran.pengingat.show');
+        Route::get('/admin/pembayaran/pengingat-h2', [NotifikasiPembayaranController::class,'h2Index'])->name('pembayaran.pengingat.h2.index');
+        Route::get('/admin/pembayaran/pengingat-h2/{id}', [NotifikasiPembayaranController::class,'h2Show'])->whereNumber('id')->name('pembayaran.pengingat.h2.show');
+        Route::post('/admin/pembayaran/pengingat-h2/{id}/tandai-wa', [NotifikasiPembayaranController::class,'h2TandaiWa'])->whereNumber('id')->name('pembayaran.pengingat.h2.tandai-wa');
         Route::post('/admin/pembayaran/status', [PembayaranController::class, 'status']);
         Route::post('/admin/pembayaran/hapus', [PembayaranController::class, 'delete']);
         Route::get('/admin/laporan', [LaporanController::class, 'index']);
         Route::get('/admin/invoice', [LaporanController::class, 'invoice']);
     });
 });
+
+// Daftarkan route Horeg yang dipakai navigasi publik (Route::view mendukung route:cache & multi-boot PHPUnit).
+Route::view('/game/horeg', 'games.horeg.garage')->name('game.horeg');

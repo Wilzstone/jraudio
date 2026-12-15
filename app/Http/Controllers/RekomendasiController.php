@@ -28,7 +28,7 @@ class RekomendasiController extends Controller
     public function proses(Request $request, RecommendationService $engine)
     {
         $input = $request->validate([
-            'jenis_acara' => ['required', Rule::in(['pernikahan', 'acara_kampus', 'live_music', 'seminar', 'konser', 'sekolah', 'lainnya'])],
+            'jenis_acara' => ['required', Rule::in(['pernikahan', 'acara_kampus', 'makrab', 'live_music', 'seminar', 'konser', 'sekolah', 'lainnya'])],
             'jumlah_peserta' => 'required|integer|min:1|max:20000',
             'lokasi' => 'required|in:indoor,outdoor',
             'lokasi_acara' => 'nullable|string|max:180',
@@ -36,6 +36,7 @@ class RekomendasiController extends Controller
             'luas_lebar' => 'nullable|numeric|min:1|max:5000',
             'kondisi_ruangan' => 'required|in:normal,bergema,belum_tahu',
             'kegiatan' => 'required|in:pidato,musik_live,musik_rekaman,umum',
+            'pakai_alat_musik' => 'required|in:ya,tidak,belum_tahu',
             'butuh_bass' => 'required|in:ya,tidak,belum_tahu',
             'kondisi_listrik' => 'required|in:cukup,tidak_cukup,belum_tahu',
             'jumlah_mic_wireless' => 'nullable|integer|min:0|max:100',

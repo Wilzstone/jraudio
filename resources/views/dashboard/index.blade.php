@@ -64,12 +64,6 @@
                 </article>
             </section>
 
-            <section class="ja-metrics" aria-label="Ringkasan mitra" style="margin-top:16px">
-                <article class="ja-metric"><div class="ja-metric-top"><span>Biaya barang mitra</span><span class="ja-metric-icon">▣</span></div><div class="ja-metric-value ja-money">{{ $rupiah($mitraRingkas['biaya']) }}</div><div class="ja-metric-foot">Proyeksi biaya pada {{ $angka($mitraRingkas['baris']) }} baris barang mitra non-batal</div></article>
-                <article class="ja-metric"><div class="ja-metric-top"><span>Margin barang mitra terpisah</span><span class="ja-metric-icon">↗</span></div><div class="ja-metric-value ja-money">{{ $rupiah($mitraRingkas['margin_terpisah']) }}</div><div class="ja-metric-foot">Belum termasuk margin barang mitra yang tercakup harga paket</div></article>
-                <article class="ja-metric"><div class="ja-metric-top"><span>Biaya mitra belum dicatat</span><span class="ja-metric-icon">!</span></div><div class="ja-metric-value">{{ $angka($mitraRingkas['belum_tercatat']) }}</div><div class="ja-metric-foot">Lengkapi biaya transaksi lama di laporan jika perlu</div></article>
-            </section>
-            <p class="ja-muted ja-small" style="margin:8px 0 18px">Metrik mitra mengikuti tanggal transaksi dan bukan laba bersih. Omzet penerimaan di atas mengikuti tanggal pembayaran terkonfirmasi; keduanya tidak boleh langsung dikurangkan.</p>
             <section class="ja-dashboard-grid">
                 <article class="ja-panel ja-revenue">
                     <div class="ja-panel-header">
@@ -135,6 +129,34 @@
                         <p class="ja-empty">Belum ada penyewaan barang pada periode ini.</p>
                     @endforelse
                 </article>
+            </section>
+
+            <section class="ja-panel" style="margin-bottom:22px">
+                <div class="ja-panel-header"><div><p class="ja-panel-tag">PENGINGAT PEMBAYARAN</p><h2>Reminder H-2 untuk Owner</h2><p class="ja-muted ja-small">Pelanggan yang acara-nya tinggal dua hari dan masih belum lunas</p></div><a class="ja-text-link" href="{{ route('pembayaran.pengingat.h2.index') }}">Buka daftar ↗</a></div>
+                <div class="row g-3">
+                    <div class="col-md-4"><div class="card border-0 bg-light h-100"><div class="card-body"><div class="small text-muted mb-2">Perlu ditindaklanjuti</div><div style="font-size:2rem;font-weight:800;color:#c62828">{{ number_format((int)($pengingatH2Count ?? 0), 0, ',', '.') }}</div><div class="small text-muted">Reminder aktif yang belum ditandai terkirim</div></div></div></div>
+                    <div class="col-md-4"><div class="card border-0 bg-light h-100"><div class="card-body"><div class="small text-muted mb-2">Baru masuk</div><div style="font-size:2rem;font-weight:800;color:#d97706">{{ number_format((int)($pengingatH2NewCount ?? 0), 0, ',', '.') }}</div><div class="small text-muted">Reminder yang belum dibuka owner</div></div></div></div>
+                    <div class="col-md-4"><div class="card border-0 bg-light h-100"><div class="card-body"><div class="small text-muted mb-2">Aksi</div><div class="small">Setelah menerima reminder, owner dapat membuka template WhatsApp pelanggan dan menandai pengiriman manual.</div></div></div></div>
+                </div>
+                <div class="table-responsive mt-3">
+                    <table class="ja-table">
+                        <thead><tr><th>Transaksi</th><th>Pelanggan</th><th>Tanggal acara</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead>
+                        <tbody>
+                        @forelse(($pengingatH2Items ?? collect()) as $item)
+                            <tr>
+                                <td>#{{ $item->id_transaksi }}</td>
+                                <td>{{ $item->nama_pelanggan }}<small>{{ $item->nomor_pelanggan ?: 'Nomor belum tersedia' }}</small></td>
+                                <td>{{ $item->tanggal_acara }}</td>
+                                <td>{{ $rupiah($item->sisa_sewa) }}</td>
+                                <td><span class="ja-badge {{ $item->status_reminder === 'Baru' ? 'ja-badge-batal' : 'ja-badge-booking' }}">{{ $item->status_reminder }}</span></td>
+                                <td><a href="{{ route('pembayaran.pengingat.h2.show', ['id' => $item->id_notifikasi]) }}">Lihat detail</a></td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="6" class="ja-empty">Belum ada reminder H-2 yang aktif.</td></tr>
+                        @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </section>
 
             <section class="ja-bottom-grid">

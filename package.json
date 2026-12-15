@@ -1,0 +1,11 @@
+{
+  "name": "jraudio-laravel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/horeg/rules-v080.test.mjs && node tests/stage-preview/layout.test.mjs && node tests/stage-preview/models.test.mjs && node tests/stage-preview/save-first-flow.test.mjs"
+  },
+  "dependencies": {
+    "three": "^0.186.1"
+  }
+}

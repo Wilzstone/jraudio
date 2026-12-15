@@ -90,6 +90,8 @@ class PengajuanPublikController extends Controller
             '*Tanggal:* '.$pengajuan->tanggal_acara,
             '*Peserta:* '.(int)($input['jumlah_peserta'] ?? 0).' orang',
             '*Kegiatan:* '.str_replace('_',' ',(string)($input['kegiatan'] ?? '-')),
+            '*Pakai alat musik:* '.match((string)($input['pakai_alat_musik'] ?? 'belum_tahu')) { 'ya' => 'Ya', 'tidak' => 'Tidak', default => 'Belum tahu' },
+            '*Jumlah mic kabel:* '.(int)($input['jumlah_mic_kabel'] ?? 0).' unit'.((int)($input['jumlah_mic_kabel'] ?? 0) > 3 ? ' (Custom: lebih dari 3 unit)' : ''),
             '*Indoor/Outdoor:* '.($input['lokasi'] ?? '-'),
             '*Kondisi ruangan:* '.str_replace('_',' ',(string)($input['kondisi_ruangan'] ?? '-')),
             '*Sumber listrik:* '.str_replace('_',' ',(string)($input['kondisi_listrik'] ?? '-')),
@@ -100,6 +102,10 @@ class PengajuanPublikController extends Controller
             '*Peralatan:*',
         ];
         foreach ($detail as $row) $ringkasan[] = '- '.$row->nama_barang.' : '.$row->qty.' unit';
+        if (($input['pakai_alat_musik'] ?? 'belum_tahu') === 'ya') {
+            $ringkasan[] = '*Contoh instrumen pada simulasi panggung:* Set drum, gitar + ampli gitar, keyboard + ampli keyboard, bass + ampli bass.';
+            $ringkasan[] = '*Catatan:* Daftar instrumen di atas merupakan contoh visual; ketersediaan dan kebutuhan aktual dikonfirmasi crew.';
+        }
         $ringkasan[] = '*Rundown:* '.mb_substr(trim((string)($input['rundown'] ?? '')) ?: 'Belum diisi',0,500);
         $ringkasan[] = '*Tambahan genset:* Rp '.number_format((int)$pengajuan->biaya_genset,0,',','.');
         $ringkasan[] = '*Estimasi termasuk genset:* '.($pengajuan->estimasi_min !== null ? 'Rp '.number_format((int)$pengajuan->estimasi_min,0,',','.').' - Rp '.number_format((int)$pengajuan->estimasi_max,0,',','.') : 'Dikonfirmasi crew');

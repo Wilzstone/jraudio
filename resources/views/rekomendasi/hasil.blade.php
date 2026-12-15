@@ -17,6 +17,8 @@
             <span>Acara: <b>{{ ucwords(str_replace('_', ' ', $input['jenis_acara'])) }}</b></span>
             <span>Tamu: <b>{{ number_format((int) $input['jumlah_peserta'], 0, ',', '.') }} orang</b></span>
             <span>Lokasi: <b>{{ ucfirst($input['lokasi']) }}</b></span>
+            <span>Alat musik: <b>{{ match($input['pakai_alat_musik'] ?? 'belum_tahu') {'ya'=>'Ya','tidak'=>'Tidak',default=>'Belum tahu'} }}</b></span>
+            <span>Mic kabel: <b>{{ (int)($input['jumlah_mic_kabel'] ?? 0) }} unit</b></span>
             <span>Tanggal: <b>{{ date('d/m/Y', strtotime($input['tanggal_acara'])) }}</b></span>
           </div>
         </div>
@@ -145,7 +147,7 @@
                 <input required maxlength="100" name="nama_pelanggan" autocomplete="name" placeholder="Nama lengkap" value="{{ old('nama_pelanggan') }}" style="display:block;width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px">
               </label>
               <label style="display:block;font-weight:700;margin-bottom:10px">Nomor WhatsApp
-                <input required name="no_hp" autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx" value="{{ old('no_hp') }}" style="display:block;width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px">
+                <input required name="no_hp" autocomplete="tel" inputmode="tel" pattern="(?:\+?62|0)[0-9]{8,13}" title="Gunakan nomor 08xxxxxxxxxx atau +628xxxxxxxxxx tanpa spasi/tanda hubung." placeholder="08xxxxxxxxxx" value="{{ old('no_hp') }}" style="display:block;width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px">
               </label>
               <label style="display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:8px 0 16px">
                 <input required type="checkbox" name="setuju" value="1" style="margin-top:4px">
@@ -153,6 +155,7 @@
               </label>
               <button type="submit" class="button button-red" style="width:100%">Simpan &amp; Lanjut ke WhatsApp ↗</button>
             </form>
+            <p class="estimate-disclaimer" style="margin-top:10px">Setelah pengajuan tersimpan, kode pengajuan dan pratinjau panggung 3D untuk Paket 2500 atau Paket 5000 akan ditampilkan. Dari halaman tersebut, kamu bisa membuka WhatsApp JR Audio.</p>
             <a class="button button-outline" href="{{ route('rekomendasi.index') }}" style="display:block;text-align:center;margin-top:10px">← Ubah Detail Acara</a>
             <p class="estimate-disclaimer">Pengajuan konsultasi belum merupakan booking. Kami akan mengonfirmasi tanggal, perlengkapan, dan harga sebelum transaksi.</p>
           </div>
