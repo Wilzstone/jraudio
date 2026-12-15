@@ -1,9 +1,32 @@
+# Environment & secrets (JANGAN pernah di-commit ke Git!)
 /.env
+/.env.*
+!.env.example
+
+# Dependencies
 /vendor
 /node_modules
+
+# Laravel runtime, cache, logs & storage
 /public/hot
 /public/storage
 /storage/*.key
 /storage/logs/*
+!/storage/logs/.gitignore
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/framework/testing/*
+!/storage/framework/testing/.gitignore
 /bootstrap/cache/*.php
+
+# Test caches & OS/IDE files
 /.phpunit.cache
+/.phpunit.result.cache
+/.idea
+/.vscode
+Thumbs.db
+.DS_Store

@@ -91,3 +91,8 @@ body.ja-admin-page{font-size:15.5px;line-height:1.55}
 .ja-admin-page .ja-admin-content .btn{font-size:14px}
 @media(max-width:900px){.ja-topbar{padding:0 20px}.ja-admin-page .ja-admin-content{padding:19px 17px 27px}}
 @media(max-width:630px){.ja-topbar{height:65px;padding:0 13px}.ja-user-details strong{font-size:13px}.ja-breadcrumb{font-size:10.5px;letter-spacing:.1px}.ja-admin-page .ja-admin-content{padding:16px 12px 26px}}
+
+.ja-nav-badge{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#ef4444;color:#fff;font-size:11px;font-weight:800;line-height:1}
+.ja-top-report{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:13px;color:#ab2029;margin-right:12px;padding:8px 12px;border-radius:999px;background:#fff1f2;border:1px solid #fecdd3}
+.ja-top-report:hover{background:#ffe4e6;color:#971d26}
+.ja-top-report-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#dc2626;color:#fff;font-size:11px;font-weight:800;line-height:1}
